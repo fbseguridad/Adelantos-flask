@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adelantos Express</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+<h1>💰 Bienvenid@ a <span class="highlight">Adelantos Express</span> 💸</h1>
+<p>Tu préstamo en 5 minutos ⏱️, fácil y rápido ⭐💵✨</p>
+<p class="promo">¡Pedí hoy y pagá en 2 meses! 🏦</p>
+</header>
+
+<section class="contacto">
+<h2>Contacto</h2>
+<p>Email: {{EMAIL_CONTACTO}} | Telegram: {{TELEGRAM_CONTACTO}} | Facebook: {{FACEBOOK_CONTACTO}} | Tel: {{NUMERO_CONTACTO}}</p>
+</section>
+
+<section class="calculador">
+<h2>Calculá tu cuota</h2>
+<form method="post">
+<label>Monto (mínimo 200.000):</label>
+<input type="number" name="monto" min="200000" value="{{monto}}" required>
+<label>Cuotas:</label>
+<input type="number" name="cuotas" min="1" max="36" value="{{cuotas}}" required>
+<button type="submit">Calcular 🧮</button>
+</form>
+{% if resultado %}
+<p class="resultado">Para un monto de {{monto}} en {{cuotas}} cuotas, tu cuota mensual sería: <strong>{{resultado}} 💰</strong></p>
+{% endif %}
+</section>
+
+<section class="documentos">
+<h2>Subí tus documentos</h2>
+<form method="post" action="/selfie" enctype="multipart/form-data">
+<select name="tipo">
+<option value="frente">DNI Frente</option>
+<option value="dorso">DNI Dorso</option>
+<option value="selfie">Selfie</option>
+</select>
+<input type="file" name="selfie" required>
+<button type="submit">Subir 📤</button>
+</form>
+</section>
+
+<section class="vases">
+<h2>Términos y Condiciones</h2>
+<p>Los préstamos ofrecidos son regularizados por entidades prestamostas .</p>
+</section>
+
+<section class="promos">
+<h2>Promociones ⭐</h2>
+<ul>
+<li>¡Primera mes sin costo! 🆓</li>
+<li>Pagá en 2 meses sin intereses extra ✨</li>
+<li>¡Aprobación inmediata en tu pantalla! 🖥️</li>
+</ul>
+</section>
+
+<footer>
+<p>&copy; 2025 Adelantos Express 💵</p>
+</footer>
+</body>
+</html>

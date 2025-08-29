@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+<h1>Panel Admin 📁</h1>
+</header>
+
+<section class="archivos">
+<h2>Archivos subidos</h2>
+<ul>
+{% for f in archivos %}
+<li>{{ f }}</li>
+{% endfor %}
+</ul>
+</section>
+</body>
+</html>
